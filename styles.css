@@ -1,0 +1,90 @@
+:root {
+    --rose: #d8a7b1;
+    --rose-dark: #9e626e;
+    --mint: #b2e2d2;
+    --mint-dark: #5e9c88;
+    --bg-soft: #fdfbfb;
+}
+
+body {
+    background-color: var(--bg-soft);
+    color: #4a4a4a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.custom-navbar, .custom-footer {
+    background-color: var(--rose);
+}
+
+.text-mint {
+    color: var(--mint) !important;
+}
+
+.text-mint-dark {
+    color: var(--mint-dark);
+}
+
+.text-rose-dark {
+    color: var(--rose-dark);
+}
+
+.nav-link:hover {
+    color: var(--mint) !important;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, #f4c2c2, var(--mint));
+    color: #4a3539;
+}
+
+.custom-card {
+    border: 1px solid #f0e6e8;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.section-title {
+    color: var(--rose-dark);
+}
+
+.border-mint {
+    border-color: var(--mint) !important;
+    border-width: 2px !important;
+}
+
+.doc-subcard {
+    background-color: #fdf8f9;
+    border: 1px solid #f2e3e5;
+}
+
+.btn-rose {
+    background-color: var(--rose);
+    color: #fff;
+    border: none;
+}
+
+.btn-rose:hover {
+    background-color: #c28d98;
+    color: #fff;
+}
+
+.btn-mint {
+    background-color: #8cc3b2;
+    color: #fff;
+    border: none;
+}
+
+.btn-mint:hover {
+    background-color: #72a696;
+    color: #fff;
+}
+
+.dash-box {
+    background-color: #fbf6f7;
+    border-left: 4px solid var(--mint);
+}
+
+.receipt-box {
+    background-color: #fbf6f7;
+    border: 2px dashed var(--mint);
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint | Online Clinic Appointment Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top custom-navbar shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="#home">
+                CarePoint <span class="text-mint">Clinic</span>
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item"><a class="nav-link text-white" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#directory">Directory</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#booking">Book Appointment</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#receipt">Receipt</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <section id="home" class="hero-banner p-4 p-md-5 rounded-3 text-center mb-4">
+            <h1 class="fw-bold display-6">CarePoint Online Appointment Portal</h1>
+            <p class="lead mb-3">Schedule your clinic visit online easily, view real-time availability, and manage your appointments.</p>
+            <a href="#booking" class="btn btn-rose px-4 py-2">Book an Appointment Now</a>
+        </section>
+
+        <section id="directory" class="card custom-card p-4 mb-4">
+            <h2 class="h4 section-title border-bottom border-mint pb-2 mb-3">Doctor Directory</h2>
+
+            <div class="row g-3" id="doctorList">
+                <div class="col-md-6 doctor-item">
+                    <div class="card h-100 doc-subcard p-3">
+                        <h3 class="h5 fw-bold text-rose-dark">Dr. Sam Galvan</h3>
+                        <p class="fst-italic text-muted mb-2">General Pediatrics</p>
+                        <p class="small mb-3"><strong>Hours:</strong> Mon - Fri (8:00 AM - 3:00 PM)</p>
+                        <div class="mt-auto">
+                            <button type="button" class="btn btn-sm btn-rose select-doc-btn" data-doc="Dr. Sam Galvan (Pediatrics)">Select Specialist</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 doctor-item">
+                    <div class="card h-100 doc-subcard p-3">
+                        <h3 class="h5 fw-bold text-rose-dark">Dr. Kaettie Awit</h3>
+                        <p class="fst-italic text-muted mb-2">Internal Medicine</p>
+                        <p class="small mb-3"><strong>Hours:</strong> Mon - Sat (1:00 PM - 4:00 PM)</p>
+                        <div class="mt-auto">
+                            <button type="button" class="btn btn-sm btn-rose select-doc-btn" data-doc="Dr. Kaettie Awit (Internal Medicine)">Select Specialist</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="card custom-card p-4 mb-4">
+            <h2 class="h4 section-title border-bottom border-mint pb-2 mb-3">Online Booking Form</h2>
+            
+            <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
+
+            <form id="bookingForm" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="patientName" class="form-label fw-semibold">Patient Full Name</label>
+                        <input type="text" class="form-control" id="patientName" placeholder="e.g., Kate A. Galvan" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="doctorSelect" class="form-label fw-semibold">Select Specialist</label>
+                        <select class="form-select" id="doctorSelect" required>
+                            <option value="">-- Choose Specialist --</option>
+                            <option value="Dr. Sam Galvan (Pediatrics)">Dr. Sam Galvan (Pediatrics)</option>
+                            <option value="Dr. Kaettie Awit (Internal Medicine)">Dr. Kaettie Awit (Internal Medicine)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="appointmentDate" class="form-label fw-semibold">Preferred Date (Mon - Sat)</label>
+                        <input type="date" class="form-control" id="appointmentDate" required>
+                        <div class="form-text text-danger d-none" id="sundayWarning">Clinic is closed on Sundays. Please pick Mon–Sat.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="timeSlot" class="form-label fw-semibold">Available Time Slot</label>
+                        <select class="form-select" id="timeSlot" required>
+                            <option value="">-- Select Specialist First --</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-mint w-100 mt-4 py-2 fw-semibold">Confirm Appointment</button>
+            </form>
+        </section>
+
+        <div class="row g-4">
+            <div class="col-lg-6" id="dashboard">
+                <section class="card custom-card p-4 h-100">
+                    <h2 class="h4 section-title border-bottom border-mint pb-2 mb-3">Patient Dashboard</h2>
+                    <div class="dash-box p-3 rounded-2">
+                        <p class="mb-1"><strong>Patient:</strong> <span id="dashName">Kate A. Galvan</span></p>
+                        <p class="mb-1"><strong>Doctor:</strong> <span id="dashDoc">Dr. Sam Galvan (Pediatrics)</span></p>
+                        <p class="mb-1"><strong>Date & Time:</strong> <span id="dashDateTime">2026-12-14 at 09:00 AM</span></p>
+                        <p class="mb-1"><strong>Reference Code:</strong> <span id="dashRef">CP-88491</span></p>
+                        <p class="mb-3"><strong>Status:</strong> <span id="dashStatus" class="badge bg-success">Confirmed</span></p>
+                        <button type="button" id="cancelBtn" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                            Cancel Appointment
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-6" id="receipt">
+                <section class="card custom-card p-4 h-100">
+                    <h2 class="h4 section-title border-bottom border-mint pb-2 mb-3">Digital Booking Receipt</h2>
+                    <div class="receipt-box p-3 rounded-2 text-center">
+                        <h3 class="h5 text-mint-dark fw-bold mb-2" id="receiptHeader">✔ Booking Confirmed!</h3>
+                        <p class="mb-1"><strong>Patient:</strong> <span id="recName">Kate A. Galvan</span></p>
+                        <p class="mb-1"><strong>Doctor:</strong> <span id="recDoc">Dr. Sam Galvan (Pediatrics)</span></p>
+                        <p class="mb-1"><strong>Date & Time:</strong> <span id="recDateTime">2026-12-14 - 09:00 AM</span></p>
+                        <p class="mb-0"><strong>Reference Code:</strong> <span id="recRef" class="fw-bold text-rose-dark">CP-88491</span></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title text-danger fw-bold">Cancel Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to cancel your appointment with <strong id="modalDocName">Dr. Sam Galvan</strong>? This action will release your reserved time slot.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Keep Booking</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="confirmCancelBtn" data-bs-dismiss="modal">Yes, Cancel It</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="custom-footer text-center text-white py-3 mt-5">
+        <p class="mb-0 small">&copy; 2026 CarePoint Clinic Portal | Group CodeMed</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
